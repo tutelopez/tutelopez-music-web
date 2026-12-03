@@ -1,4 +1,5 @@
 ---
+import { RESOURCE_FILTER } from '../../../data/dmca-blocked.js';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import { sanityClient } from 'sanity:client';
 import { PortableText } from '@portabletext/react';
@@ -8,11 +9,11 @@ import { Image } from 'astro:assets';
 import { translateDocument } from '../../../utils/translate';
 
 export async function getStaticPaths() {
-  const resources = await sanityClient.fetch(`*[_type == "resource"]{ "slug": slug.current }`);
+  const resources = await sanityClient.fetch(`*[${RESOURCE_FILTER}]{ "slug": slug.current }`);
   
   if (resources.length === 0) {
       return [
-          { params: { slug: "ejemplo-worship-essentials" } },
+          { params: { slug: "ejemplo-pianos-mainstage" } },
           { params: { slug: "ejemplo-nord-stage" } },
           { params: { slug: "ejemplo-pad-ambiental" } }
       ];
@@ -27,13 +28,13 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.params;
 
-const query = `*[_type == "resource" && slug.current == $slug][0]{
+const query = `*[${RESOURCE_FILTER} && slug.current == $slug][0]{
   _id, title, category, description, youtubeVideoId, downloadLink, teraboxLink, audioDemoUrl, content, tags,
   titleEN, descriptionEN, contentEN,
   "imageUrl": mainImage.asset->url
 }`;
 let resource = await sanityClient.fetch(query, { slug }) || {
-    title: "Plantilla Worship Essentials",
+    title: "Pianos para MainStage",
     category: "mainstage",
     description: "La mejor plantilla para iniciar en tu iglesia con sonidos ambientales y pianos de cola.",
     youtubeVideoId: "dQw4w9WgXcQ",
@@ -45,7 +46,7 @@ let resource = await sanityClient.fetch(query, { slug }) || {
 resource = await translateDocument(resource, 'resource');
 
 // Fetch related resources (excluding the current one)
-const relatedQuery = `*[_type == "resource" && slug.current != $slug] | order(_createdAt desc)[0...3]{
+const relatedQuery = `*[${RESOURCE_FILTER} && slug.current != $slug] | order(_createdAt desc)[0...3]{
   _id, title, category, "slug": slug.current, titleEN,
   "imageUrl": mainImage.asset->url
 }`;

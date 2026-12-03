@@ -1,5 +1,6 @@
 import { Telegraf } from 'telegraf';
 import { createClient } from '@sanity/client';
+import { BLOCKED_RESOURCE_SLUGS, BLOCKED_TITLE_TERMS } from '../src/data/dmca-blocked.js';
 
 const bot = new Telegraf(process.env.BOT_TOKEN);
 
@@ -56,7 +57,12 @@ export default async function handler(req, res) {
 
         // 2. DIFUSIÓN AUTOMÁTICA A SUSCRIPTORES VIP EN TELEGRAM
         // Solo notificar si es un recurso o tutorial publicado (no borrador)
-        if (!isDraft && (docType === 'resource' || docType === 'tutorial') && slug) {
+        // Nunca difundir recursos retirados por DMCA
+        const isBlocked = docType === 'resource' && (
+            BLOCKED_RESOURCE_SLUGS.includes(slug) ||
+            BLOCKED_TITLE_TERMS.some((t) => title.toLowerCase().includes(t.toLowerCase()))
+        );
+        if (!isDraft && !isBlocked && (docType === 'resource' || docType === 'tutorial') && slug) {
             try {
                 const subscribers = await client.fetch(`*[_type == "subscriber"].userId`);
                 const pagePath = docType === 'tutorial' ? 'tutoriales' : 'recursos';

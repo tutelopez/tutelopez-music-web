@@ -1,3 +1,4 @@
+import { RESOURCE_FILTER } from '../src/data/dmca-blocked.js';
 import { Telegraf, Markup } from 'telegraf';
 import { createClient } from '@sanity/client';
 
@@ -1010,7 +1011,7 @@ async function sendStatsReport(ctx, isEdit = false) {
     if (!isAdmin(ctx)) return ctx.reply('⛔ No tienes permisos para ver estadísticas.');
     try {
         const [resources, totalSubscribers, totalRequests, settings] = await Promise.all([
-            client.fetch(`*[_type == "resource"]{ category, title }`),
+            client.fetch(`*[${RESOURCE_FILTER}]{ category, title }`),
             client.fetch(`count(*[_type == "subscriber"])`),
             client.fetch(`count(*[_type == "request"])`),
             getBotSettings()
@@ -1058,7 +1059,7 @@ async function sendStatsReport(ctx, isEdit = false) {
 
 async function sendDailyPostNow(ctx) {
     try {
-        const sanityQuery = `*[_type == "resource"]{
+        const sanityQuery = `*[${RESOURCE_FILTER}]{
             title,
             "slug": slug.current,
             category
@@ -1146,7 +1147,7 @@ async function sendPollNow(ctx) {
 async function sendWeeklySummaryNow(ctx) {
     if (!isAdmin(ctx)) return ctx.reply('⛔ No tienes permisos para usar este comando.');
     try {
-        const resources = await client.fetch(`*[_type == "resource"] | order(_createdAt desc)[0...5]{
+        const resources = await client.fetch(`*[${RESOURCE_FILTER}] | order(_createdAt desc)[0...5]{
             title,
             "slug": slug.current,
             category
@@ -1459,7 +1460,7 @@ bot.on('inline_query', async (ctx) => {
         let params = {};
 
         if (!query) {
-            sanityQuery = `*[_type == "resource"] | order(_createdAt desc)[0...10]{
+            sanityQuery = `*[${RESOURCE_FILTER}] | order(_createdAt desc)[0...10]{
                 _id,
                 title,
                 category,
@@ -1468,7 +1469,7 @@ bot.on('inline_query', async (ctx) => {
                 "imageUrl": mainImage.asset->url
             }`;
         } else {
-            sanityQuery = `*[_type == "resource" && (title match $q || category match $q || tags[] match $q)][0...15]{
+            sanityQuery = `*[${RESOURCE_FILTER} && (title match $q || category match $q || tags[] match $q)][0...15]{
                 _id,
                 title,
                 category,

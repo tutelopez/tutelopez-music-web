@@ -1,4 +1,5 @@
 ---
+import { RESOURCE_FILTER } from '../../data/dmca-blocked.js';
 import MainLayout from '../../layouts/MainLayout.astro';
 import { SITE_TITLE, SITE_DESCRIPTION_EN } from '../../consts';
 import { sanityClient } from 'sanity:client';
@@ -7,7 +8,7 @@ import { getCategoryStyles } from '../../utils/neonStyles';
 import { translateDocument } from '../../utils/translate';
 import { Image } from 'astro:assets';
 
-const query = `*[_type == "resource"] | order(_createdAt desc)[0...6] {
+const query = `*[${RESOURCE_FILTER}] | order(_createdAt desc)[0...6] {
   _id,
   title,
   "slug": slug.current,
@@ -26,7 +27,7 @@ for (let i = 0; i < latestResources.length; i++) {
 
 // Mock data if no resources found yet
 const displayResources = latestResources.length > 0 ? latestResources : [
-    { title: "Worship Essentials Template", slug: "ejemplo-worship-essentials", category: "mainstage", imageUrl: null, description: "Example resource" },
+    { title: "MainStage Pianos", slug: "ejemplo-pianos-mainstage", category: "mainstage", imageUrl: null, description: "Example resource" },
     { title: "Nord Stage 3 Pianos", slug: "ejemplo-nord-stage", category: "kontakt", imageUrl: null, description: "Example resource" },
     { title: "Multilayer Ambient Pad", slug: "ejemplo-pad-ambiental", category: "sintetizadores", imageUrl: null, description: "Example resource" }
 ];

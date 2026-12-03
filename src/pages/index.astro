@@ -1,11 +1,12 @@
 ---
+import { RESOURCE_FILTER } from '../data/dmca-blocked.js';
 import MainLayout from '../layouts/MainLayout.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { sanityClient } from 'sanity:client';
 import Newsletter from '../components/Newsletter.astro';
 import { getCategoryStyles } from '../utils/neonStyles';
 
-const latestResources = await sanityClient.fetch(`*[_type == "resource"] | order(_createdAt desc)[0...6] {
+const latestResources = await sanityClient.fetch(`*[${RESOURCE_FILTER}] | order(_createdAt desc)[0...6] {
   title,
   "slug": slug.current,
   category,
@@ -15,7 +16,7 @@ const latestResources = await sanityClient.fetch(`*[_type == "resource"] | order
 
 // Mock data if no resources found yet
 const displayResources = latestResources.length > 0 ? latestResources : [
-    { title: "Plantilla Worship Essentials", slug: "ejemplo-worship-essentials", category: "mainstage", imageUrl: null, description: "Recurso de ejemplo" },
+    { title: "Pianos para MainStage", slug: "ejemplo-pianos-mainstage", category: "mainstage", imageUrl: null, description: "Recurso de ejemplo" },
     { title: "Nord Stage 3 Pianos", slug: "ejemplo-nord-stage", category: "kontakt", imageUrl: null, description: "Recurso de ejemplo" },
     { title: "Pad Ambiental Multicapa", slug: "ejemplo-pad-ambiental", category: "sintetizadores", imageUrl: null, description: "Recurso de ejemplo" }
 ];
