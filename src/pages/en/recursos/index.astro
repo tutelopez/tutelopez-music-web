@@ -1,11 +1,12 @@
 ---
+import { RESOURCE_FILTER } from '../../../data/dmca-blocked.js';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import { sanityClient } from 'sanity:client';
 import { getCategoryStyles } from '../../../utils/neonStyles';
 import { translateDocument } from '../../../utils/translate';
 import { Image } from 'astro:assets';
 
-const query = `*[_type == "resource"] | order(_createdAt desc) {
+const query = `*[${RESOURCE_FILTER}] | order(_createdAt desc) {
   _id,
   title,
   "slug": slug.current,
@@ -25,7 +26,7 @@ for (let i = 0; i < resources.length; i++) {
 
 // Fallback mock data if empty
 const displayResources = resources.length > 0 ? resources : [
-    { title: "Worship Essentials Template", slug: "ejemplo-worship-essentials", category: "mainstage", description: "The best template to start at your church with ambient sounds and grand pianos.", imageUrl: null },
+    { title: "MainStage Pianos", slug: "ejemplo-pianos-mainstage", category: "mainstage", description: "The best template to start at your church with ambient sounds and grand pianos.", imageUrl: null },
     { title: "Nord Stage 3 Pianos", slug: "ejemplo-nord-stage", category: "kontakt", description: "Optimized library for Kontakt with the best Nord Stage pianos.", imageUrl: null }
 ];
 

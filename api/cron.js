@@ -1,3 +1,4 @@
+import { RESOURCE_FILTER } from '../src/data/dmca-blocked.js';
 import { Telegraf, Markup } from 'telegraf';
 import { createClient } from '@sanity/client';
 
@@ -31,7 +32,7 @@ export default async function handler(req, res) {
 
         console.log('Ejecutando post automático diario...');
         
-        const sanityQuery = `*[_type == "resource"]{
+        const sanityQuery = `*[${RESOURCE_FILTER}]{
             title,
             "slug": slug.current,
             category
