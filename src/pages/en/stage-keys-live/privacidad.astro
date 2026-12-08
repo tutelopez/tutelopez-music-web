@@ -1,0 +1,81 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Stage Keys Live data policy - TuteLopez Music" description="What data the Stage Keys Live app for Android uses, why, and how it is stored.">
+    <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6">
+        <h1 class="text-4xl font-extrabold text-white mb-8">Stage Keys Live data policy</h1>
+
+        <div class="prose prose-invert prose-lg max-w-none text-slate-300">
+            <p><strong>Last updated:</strong> November 26, 2026</p>
+            <p>This policy applies to the <strong>Stage Keys Live</strong> app for Android (package <code>com.tutelopezmusic.stagekeyslive</code>), developed by Mateo López (TuteLopez Music). The website is covered by the general <a href="/privacidad">Privacy Policy</a> (in Spanish). If this translation and the <a href="/stage-keys-live/privacidad">Spanish version</a> ever differ, the Spanish version prevails.</p>
+
+            <h2>1. Summary</h2>
+            <ul>
+                <li>Your concerts, patches and SF2 files are stored <strong>on your phone</strong>.</li>
+                <li>If you sign in with Google and turn on backup, they are copied <strong>to your own Google Drive</strong>. We have no access to those files.</li>
+                <li>We don't sell data, we don't show ads, and the app doesn't use the Android advertising ID.</li>
+            </ul>
+
+            <h2>2. Data stored on your device</h2>
+            <ul>
+                <li>Concerts, patches, mixes, MIDI mappings, audio settings and local backups.</li>
+                <li>The SoundFont (.sf2) files you import.</li>
+                <li>The name and type of the MIDI controllers and audio interfaces you connect, only to remember their settings.</li>
+            </ul>
+            <p>This data never leaves your phone unless you export, share or back it up.</p>
+
+            <h2>3. Sign in with Google (optional)</h2>
+            <p>If you sign in, we use Google's Firebase Authentication to get your name, email and profile picture. They are used to show your name in the app and for Drive backup.</p>
+
+            <h2>4. Google Drive backup (optional)</h2>
+            <p>The app uses the <code>drive.file</code> permission: it can only see and change the files it created in your Drive (your backed-up concerts, settings and SF2 files). It can't read the rest of your Drive. You can delete those files from Drive whenever you want.</p>
+
+            <h2>5. Diagnostics and usage statistics</h2>
+            <ul>
+                <li><strong>Firebase Crashlytics</strong>: if the app closes because of an error, it sends a technical report (phone model, Android version, app version and the error). It doesn't include your concerts or your files.</li>
+                <li><strong>Google Analytics for Firebase</strong>: anonymous usage statistics (for example, how many people open the app and which screens they use) to improve it.</li>
+                <li>Crashlytics and Analytics use a Firebase installation ID, which is not the advertising ID and is not used for ads. Advertising ID collection is turned off in the app.</li>
+                <li><strong>Support</strong>: when you tap "Support" in the app, you can send a diagnostic report through Telegram. It is only sent if you send it.</li>
+            </ul>
+
+            <h2>6. Purchases</h2>
+            <p><strong>Stage Keys Live Pro</strong> is a one-time in-app purchase processed by <strong>Google Play</strong> (Google Play Billing). We never receive or store your card or payment details. The app only receives the purchase confirmation and stores on your phone that you have Pro, so its features also work offline.</p>
+
+            <h2>7. Android permissions</h2>
+            <ul>
+                <li><strong>Internet and network state</strong>: sign-in, Drive backup and diagnostics.</li>
+                <li><strong>Foreground service and notifications</strong>: so sound keeps working with the screen off or the app in the background.</li>
+                <li><strong>USB and MIDI</strong>: to connect keyboards, controllers and audio interfaces.</li>
+            </ul>
+            <p>The app doesn't use your microphone, camera, contacts or location.</p>
+
+            <h2>8. Who data is shared with</h2>
+            <p>With Google, as the provider of the services above (Firebase, Drive, Play), and with <strong>Telegram</strong> only when you write to us there or send us a support report. Data is not sold or shared with any other third parties.</p>
+
+            <h2 id="borrar-cuenta">9. How to delete your account and data</h2>
+            <p>To ask us to delete your Stage Keys Live account and its associated data:</p>
+            <ol>
+                <li>Write to us in the <a href="https://t.me/StageKeysLiveComunity" target="_blank" rel="noopener noreferrer">Telegram community</a> or through the <a href="/contacto">contact</a> page, with the subject "Delete my Stage Keys Live account".</li>
+                <li>Tell us the Google email you used to sign in to the app.</li>
+                <li>We'll confirm when it's done, within 30 days at most.</li>
+            </ol>
+            <p><strong>What we delete:</strong> your Firebase Authentication account (name, email, picture and user ID) and any associated diagnostic reports that can be identified.</p>
+            <p><strong>What you delete yourself:</strong></p>
+            <ul>
+                <li>Local data (concerts, patches and SF2 files): deleted when you uninstall the app, or from Android Settings → Apps → Stage Keys Live → Storage.</li>
+                <li>Google Drive backups: they are your files and you delete them from your Drive.</li>
+                <li>The Pro purchase stays recorded in your Google Play account, which belongs to Google.</li>
+            </ul>
+
+            <h2>10. Children</h2>
+            <p>The app is not directed at children under 13 and does not knowingly collect data from them.</p>
+
+            <h2>11. Your rights</h2>
+            <p>You can ask to access, correct or delete your personal data, according to the law of your country (for example, Argentina's Law 25.326, Colombia's Law 1581 or the European GDPR). Contact: the <a href="https://t.me/StageKeysLiveComunity" target="_blank" rel="noopener noreferrer">Telegram community</a> or the <a href="/contacto">contact</a> page.</p>
+
+            <h2>12. Changes</h2>
+            <p>If this policy changes, we'll update the date above and announce it in the Telegram community.</p>
+        </div>
+    </div>
+</MainLayout>
